@@ -1,5 +1,28 @@
 [
-   {
+  {
+    "id": "2026-12-09",
+    "date": "2026-12-09",
+    "title": "Подобрения – 09.12.2026",
+    "changes": [
+      {
+        "type": "feature",
+        "text": "Добавено е приложението [Пълно Библейско Дърво](/media/apps#palno-bibleysko-darvo)."
+      },
+      {
+        "type": "feature",
+        "text": "В приложенията е добавена [Адвентна песнарка](/media/apps#adventna-pesnarka) за Android и iPhone."
+      },
+      {
+        "type": "improvement",
+        "text": "В календара са добавени [събития за 2027г](/church_life/events?m=2027-01)."
+      },
+      {
+        "type": "improvement",
+        "text": "Добавен е линк към сайта на отдел [Детско служене](/media/institutions#detsko-sluzhene-tsasd)."
+      }
+    ]
+  },
+  {
     "id": "2026-11-09",
     "date": "2026-11-09",
     "title": "Подобрения – 09.11.2026",
@@ -375,7 +398,6 @@
         "type": "improvement",
         "text": "Автоматично запомняне на последно слушаното аудио (в браузъра) с опция за продължаване и бутон \"Запомни\" за запазване на точната секунда."
       },
-
       {
         "type": "improvement",
         "text": "Вече имат картинки всички поредици в [Музика](/resources/music), [Семинари](/resources/audio/seminars), [Проповеди](/resources/audio/sermons) и [Опитности](/church_life/testimonies?tab=videoPlaylists)."

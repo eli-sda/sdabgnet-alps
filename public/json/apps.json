@@ -41,6 +41,25 @@
     ]
   },
   {
+    "title": "Пълно Библейско Дърво",
+    "description": "Библия на български, сравнение на преводи, оригинални езици и Стронг, родословия, карти, събития и препратки към Е. Уайт и други книги извън Библията.",
+    "image": "/img/logos/bible-tree-logo.webp",
+    "links": [
+      {
+        "url": "https://fullbibletree.com/bg/",
+        "type": "сайт"
+      },
+      {
+        "url": "https://play.google.com/store/apps/details?id=com.fullbibletree.app",
+        "type": "google play"
+      },
+      {
+        "url": "https://apps.apple.com/app/full-bible-tree/id6820473951?platform=iphone",
+        "type": "app store"
+      }
+    ]
+  },
+  {
     "title": "Bible Verse Memorizer",
     "description": "Запомняне на библейски стихове - Вашият ежедневен спътник за запаметяване на стихове от Писанието. Укрепете вярата си и запомнете библейски стихове без усилие с приложението.",
     "image": "/img/logos/bible-verse-memorizer.webp",
@@ -100,6 +119,21 @@
       {
         "url": "https://play.google.com/store/apps/details?id=com.dodosteam.christianSongs",
         "type": "google play"
+      }
+    ]
+  },
+   {
+    "title": "Адвентна песнарка",
+    "description": "300 песни без интернет. Търсене по номер, заглавие и текст. Любими и история.",
+    "image": "/img/logos/bg.advent.hymnal.webp",
+    "links": [
+      {
+        "url": "https://play.google.com/store/apps/details?id=bg.advent.hymnal",
+        "type": "google play"
+      },
+      {
+        "url":"https://apps.apple.com/us/app/адвентна-песнарка/id6823670160",
+        "type":"app store"
       }
     ]
   },

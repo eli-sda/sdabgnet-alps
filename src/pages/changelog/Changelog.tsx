@@ -47,7 +47,7 @@ const Changelog = () => {
             <div className="changelog-entry__header">
               <h2>{entry.title}</h2>
             </div>
-            <ul className="text u-spacing--half">
+            <ul className="text u-spacing">
               {entry.changes.map((change, i) => {
                 const meta = typeLabels[change.type] ?? typeLabels.improvement;
                 return (

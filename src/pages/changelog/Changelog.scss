@@ -1,4 +1,6 @@
 @use '/src/styles/colors.scss' as *;
+@use '/src/styles/const.scss' as *;
+
 .changelog-page {
   .changelog-entry {
     &__header {
@@ -11,8 +13,12 @@
     &__item {
       display: flex;
       align-items: baseline;
-      gap: 0.6rem;
+      column-gap: 0.6rem;
       flex-wrap: wrap;
+
+      @media (max-width: $MediumScreen) {
+        flex-direction: column;
+      }
     }
 
     &__text {

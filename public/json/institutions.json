@@ -111,6 +111,10 @@
         "image40": "/img/logos/40/children's-ministry-CASD.png",
         "links": [
           {
+            "url":"https://children.adventist.bg/",
+            "type":"сайт"
+          },
+          {
             "url": "https://www.facebook.com/Детско-служене-ЦАСД-873514049431759",
             "type": "facebook"
           }

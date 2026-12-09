@@ -11,7 +11,12 @@ import { Partners } from 'src/components/Partners';
 import { CallForHelp } from 'src/components/CallForHelp';
 
 // for Sanity update
-// import { Button } from '@mui/material';
+import { Button } from '@mui/material';
+import {
+  setPlaylistEnrichments,
+  setVideoEnrichments
+} from 'src/utils/Sanity/setVideoEnrichments';
+// import { exportTopics } from 'src/utils/Sanity/exportTopics';
 // import {
 //   exportVideoIdsByPlaylist,
 //   exportVideoIdsForTranscription
@@ -181,6 +186,35 @@ const Home = () => {
       {/* <Button onClick={() => void formatEpisodeTitles('Произход - сезон 1')}>
           Format Episode Titles
         </Button> */}
+
+      {/* DEV: save generated descriptions and topics in Sanity */}
+      {import.meta.env.DEV && (
+        <section className="u-spacing--double">
+          <Button onClick={() => void setVideoEnrichments({ dryRun: true })}>
+            Sanity: проверка (видеа)
+          </Button>
+          <Button onClick={() => void setVideoEnrichments({ dryRun: false })}>
+            Sanity: ЗАПИС (видеа)
+          </Button>
+          <Button onClick={() => void setPlaylistEnrichments({ dryRun: true })}>
+            Sanity: проверка (плейлисти)
+          </Button>
+          <Button
+            onClick={() => void setPlaylistEnrichments({ dryRun: false })}
+          >
+            Sanity: ЗАПИС (плейлисти)
+          </Button>
+        </section>
+      )}
+
+      {/* DEV: изнасяне на темите от Sanity (за преизползване при генериране) */}
+      {/* {import.meta.env.DEV && (
+        <section className="u-spacing--double">
+          <Button onClick={() => void exportTopics()}>
+            Export topics
+          </Button>
+        </section>
+      )} */}
 
       {/* DEV: списъци с YouTube ID-та за извличане на субтитри (transcribe.py) */}
       {/* {import.meta.env.DEV && (

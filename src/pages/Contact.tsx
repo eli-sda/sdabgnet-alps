@@ -102,6 +102,7 @@ const Contact = () => {
   const topicOptions = useMemo(
     () => [
       { text: 'Имам въпрос', value: 'question' },
+      { text: 'Добавяне на ресурс/линк', value: 'new_resource' },
       { text: 'Проблем в сайта', value: 'problem' },
       { text: 'Искам да се включа в проекта', value: 'participate' },
       { text: 'Нужда от информация', value: 'information' },

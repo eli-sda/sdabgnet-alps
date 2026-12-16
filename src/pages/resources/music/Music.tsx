@@ -45,6 +45,14 @@ const musicLinks = {
     {
       title: 'Песни от Красимир Лазаров',
       url: 'https://www.youtube.com/playlist?list=PLJR2nI6Iy0ZL985GVfv9Y-Gd_4ewAzZ9K'
+    },
+    {
+      title: 'Мелодии с текст от стандартна песнарка',
+      url: 'https://www.youtube.com/playlist?list=PL12xi_GqZdbEQxG8f0bH9-f5rNoPjGkbq'
+    },
+    {
+      title: 'Мелодии с текст от стари или други песнарки',
+      url: 'https://www.youtube.com/playlist?list=PL12xi_GqZdbHzxHBKCY5-xasvcqZVlQxj'
     }
   ]
 };

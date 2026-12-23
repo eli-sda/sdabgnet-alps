@@ -96,6 +96,12 @@ const useful = {
   heading: 'Полезно',
   blocks: [
     {
+      title: 'Адвентен библейски коментар',
+      description: 'Онлайн томовете на АБК на български.',
+      url: 'https://bibliotekabg.com/category/knigi/елена-вайт/#bgl-letter-А-0',
+      category: 'BibliotekaBG'
+    },
+    {
       title: 'Bible SDA AI',
       description:
         'AI помощник, на който може да задавате въпроси за Библията, вярата, духовния живот или конкретни библейски текстове. Всички отговори се основават на Библията и на официалните източници на ЦАСД.',

@@ -14,6 +14,10 @@
 - The user may be editing files at the same time. Re-read the current file
   before every edit and never overwrite changes that were not requested.
 
+## Code
+
+- Comments in code must always be in English.
+
 ## SCSS
 
 - Keep selector hierarchy consistent with the component hierarchy: styles for

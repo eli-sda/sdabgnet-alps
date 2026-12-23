@@ -1,8 +1,8 @@
 [
   {
-    "id": "2026-12-18",
-    "date": "2026-12-18",
-    "title": "Подобрения – 18.12.2026",
+    "id": "2026-12-23",
+    "date": "2026-12-23",
+    "title": "Подобрения – 23.12.2026",
     "changes": [
       {
         "type": "improvement",
@@ -11,6 +11,14 @@
       {
         "type": "feature",
         "text": "Добавено е приложението [Даниил и Откровение](/media/apps#daniil-i-otkrovenie) с коментари от Урия Смит и Стивън Хаскел."
+      },
+      {
+        "type": "feature",
+        "text": "Във [Видеотека](/videoteka?tab=playlists) са добавени нови плейлисти: [Завръщане към Рим](/videoteka?tab=playlists&pText=Завръщане+към+Рим), [Утринни вдъхновения - Вадим Харченко](/videoteka?tab=playlists&pText=Утринни+вдъхновения+-+Вадим+Харченко), [Библия и факти](/videoteka?tab=playlists&pText=Библия+и+факти), [Бойно поле Холивуд](/videoteka?tab=playlists&pText=Бойно+поле+Холивуд), [Здравен семинар](/videoteka?tab=playlists&pText=Здравен+семинар), [Духовните болести](/videoteka?tab=playlists&pText=Духовните+болести) и [Изтъкани от обич](/videoteka?tab=playlists&pText=Изтъкани+от+обич)."
+      },
+      {
+        "type": "feature",
+        "text": "Добавена е обява в категорията [Услуги и работа](/adver/services#ads)."
       }
     ]
   },

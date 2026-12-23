@@ -18,15 +18,15 @@ import { CallForHelp } from 'src/components/CallForHelp';
 // } from 'src/utils/Sanity/exportVideoIdsForTranscription';
 // import { deleteAllLinks } from 'src/utils/DelteSanityDocuments';
 // import { fixSlugs } from 'src/utils/Sanity/fix-slug';
-// import {
-// linkPlaylistsToItems,
-// linkMusicPlaylistsToItems,
-// linkBibleVideoPlaylistsToItems,
-// linkTestimoniesVideoPlaylistsToItems
-// linkBookPlaylistsToItems
-// linkHealthPlaylistsToItems
-// linkVideosPlaylistsToItems,
-// linkAudioResourcePlaylistsToItems
+import {
+  // linkPlaylistsToItems
+  // linkMusicPlaylistsToItems,
+  // linkBibleVideoPlaylistsToItems,
+  // linkTestimoniesVideoPlaylistsToItems
+  // linkBookPlaylistsToItems
+  // linkHealthPlaylistsToItems
+  // linkVideosPlaylistsToItems
+  // linkAudioResourcePlaylistsToItems
 // } from 'src/utils/Sanity/link-playlists';
 // import { deleteAllAudioLinks } from 'src/utils/Sanity/delete-audio-links';
 // import { cleanupPlaylistItems } from 'src/utils/Sanity/cleanup-playlist-items';
@@ -146,7 +146,16 @@ const Home = () => {
       </div>*/}
 
       {/* <div>
-        <Button onClick={() => void linkVideosPlaylistsToItems('title match "Произход*"')}>
+        <Button
+          onClick={() =>
+            void linkVideosPlaylistsToItems(
+              'title in ["Завръщане към Рим", "Утринни вдъхновения - Вадим Харченко", "Библия и факти", "Бойно поле Холивуд", "Здравен семинар", "Духовните болести", "Изтъкани от обич"]'
+            )
+          }
+        >
+          Fill &quot;Rim&quot; playlists
+        </Button>
+          <Button onClick={() => void linkVideosPlaylistsToItems('title match "Произход*"')}>
           Fill &quot;Произход&quot; playlists
         </Button>
         <Button
@@ -182,7 +191,7 @@ const Home = () => {
           Format Episode Titles
         </Button> */}
 
-      {/* DEV: списъци с YouTube ID-та за извличане на субтитри (transcribe.py) */}
+      {/* DEV: YouTube ID lists for subtitle extraction (transcribe.py) */}
       {/* {import.meta.env.DEV && (
         <section className="u-spacing--double">
           <Button onClick={() => void exportVideoIdsByPlaylist()}>

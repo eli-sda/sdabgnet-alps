@@ -10,6 +10,28 @@ $maxAdImageWidth: 366px;
     padding-left: 0 !important;
   }
 
+  @media (min-width: 701px) {
+    &.c-media-block.c-block__archivePage {
+      display: block;
+
+      .c-block__image {
+        float: left;
+        margin-right: 20px;
+      }
+
+      .c-block__content {
+        display: block;
+        width: auto;
+        overflow: visible;
+
+        > .c-block__group {
+          display: block;
+          margin-top: 0;
+        }
+      }
+    }
+  }
+
   @media (max-width: $MediumScreen) {
     flex-direction: column;
     gap: 15px;
@@ -21,6 +43,13 @@ $maxAdImageWidth: 366px;
     .c-block__image {
       width: auto;
       max-width: $maxAdImageWidth;
+
+      img {
+        width: auto;
+        max-width: 100%;
+        max-height: 200px;
+        height: auto;
+      }
     }
   }
 }

@@ -70,7 +70,7 @@
       }
     ]
   },
-   {
+  {
     "title": "Bible Memory",
     "description": "Приложение за запаметяване на библейски стихове с над 2 милиона изтегляния. 100% безплатно, без реклами и без заключени функции. Предлага множество методи: флаш карти, писане, попълване на празните места, аудио и изображения. Използва интервално повторение за трайно запаметяване. Поддържа 300+ превода на 48 езика. Подходящо за лична употреба и за групи в църквата.",
     "image": "/img/logos/bible-memory.webp",
@@ -82,6 +82,17 @@
       {
         "url": "https://apps.apple.com/bg/app/bible-memory/id1600128209",
         "type": "app store"
+      }
+    ]
+  },
+  {
+    "title": "Даниил и Откровение",
+    "description": "Коментари на двете пророчески книги от двама автора - Урия Смит и Стивън Хаскел.\nПредстои добавянето на коментар от Джеймс Уайт.",
+    "image": "/img/logos/bobo.danielotkrovenie.webp",
+    "links": [
+      {
+        "url": "https://play.google.com/store/apps/details?id=com.bobo.danielotkrovenie",
+        "type": "google play"
       }
     ]
   },
@@ -122,7 +133,7 @@
       }
     ]
   },
-   {
+  {
     "title": "Адвентна песнарка",
     "description": "300 песни без интернет. Търсене по номер, заглавие и текст. Любими и история.",
     "image": "/img/logos/bg.advent.hymnal.webp",
@@ -132,8 +143,8 @@
         "type": "google play"
       },
       {
-        "url":"https://apps.apple.com/us/app/адвентна-песнарка/id6823670160",
-        "type":"app store"
+        "url": "https://apps.apple.com/us/app/адвентна-песнарка/id6823670160",
+        "type": "app store"
       }
     ]
   },

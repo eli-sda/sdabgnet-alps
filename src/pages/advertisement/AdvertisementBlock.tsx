@@ -58,19 +58,19 @@ AdvertisementBlockProps): JSX.Element => {
   return (
     <>
       <div className={` ${wrapClasses}`} {...blockProps}>
-        {image && (
-          <MediaImage
-            className={`${'image' in preset ? preset.image : ''}`}
-            asBackgroundImage={asBackgroundImage}
-            image={image}
-            url={url}
-          />
-        )}
         <div
           className={`c-block__content flex-1 ${
             'content' in preset ? preset.content : ''
           }`}
         >
+          {image && (
+            <MediaImage
+              className={`${'image' in preset ? preset.image : ''}`}
+              asBackgroundImage={asBackgroundImage}
+              image={image}
+              url={url}
+            />
+          )}
           <div className={'c-block__group u-spacing'}>
             <div className="u-width--100p u-spacing">
               {description && (

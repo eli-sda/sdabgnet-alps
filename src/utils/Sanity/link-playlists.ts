@@ -3,6 +3,7 @@
 
 import { client, SanityDocument } from './constants';
 
+import { cleanNumericKeywords } from './cleanNumericKeywords';
 import musicLinksJson from './music-links.json';
 
 // Build a map: playlistTitle -> [fileName, ...] from musicLinksJson
@@ -662,6 +663,14 @@ export async function linkVideosPlaylistsToItems(playlistFilter: string) {
   let totalUpdated = 0;
 
   try {
+    // All playlists matching the filter — used to clean the index in keyWords
+    // at the end, regardless of whether they have items to add.
+    const matchedPlaylists = await client.fetch<{ title: string }[]>(
+      `*[_type == "playlist" && type == "video" && ${playlistFilter}] {
+        title
+      }`
+    );
+
     // Inject the raw GROQ filter clause directly into the query string
     const playlists = await client.fetch<PlaylistDocument[]>(
       `*[_type == "playlist" && type == "video" && ${playlistFilter} && (items == null || count(items) == 0)] {
@@ -676,34 +685,40 @@ export async function linkVideosPlaylistsToItems(playlistFilter: string) {
       console.log(
         `No empty playlists found matching the filter "${playlistFilter}".`
       );
-      return;
+    } else {
+      const playlistTitles = playlists.map((p) => p.title);
+      console.log(
+        `Found ${playlists.length} empty playlists matching the filter.`
+      );
+
+      // Fetch matching links
+      const links = await client.fetch<LinkDocument[]>(
+        `*[_type == "link" && keyWords[0] in $playlistTitles]{
+          _id,
+          _type,
+          title,
+          author,
+          fileName,
+          keyWords
+        }`,
+        { playlistTitles }
+      );
+
+      console.log(`Found ${links.length} potential matching links.`);
+
+      totalUpdated = await populatePlaylistsWithLinks(playlists, links);
+
+      console.log(
+        `\n🎉 Successfully updated ${totalUpdated} playlists out of ${playlists.length}`
+      );
     }
 
-    const playlistTitles = playlists.map((p) => p.title);
-    console.log(
-      `Found ${playlists.length} empty playlists matching the filter.`
-    );
-
-    // Fetch matching links
-    const links = await client.fetch<LinkDocument[]>(
-      `*[_type == "link" && keyWords[0] in $playlistTitles]{
-        _id,
-        _type,
-        title,
-        author,
-        fileName,
-        keyWords
-      }`,
-      { playlistTitles }
-    );
-
-    console.log(`Found ${links.length} potential matching links.`);
-
-    totalUpdated = await populatePlaylistsWithLinks(playlists, links);
-
-    console.log(
-      `\n🎉 Successfully updated ${totalUpdated} playlists out of ${playlists.length}`
-    );
+    // Remove the numeric index (keyWords[1]) for all playlists matching the filter
+    for (const playlist of matchedPlaylists) {
+      if (playlist.title) {
+        await cleanNumericKeywords(playlist.title);
+      }
+    }
   } catch (error) {
     console.error('❌ Error in linkVideosPlaylistsToItems:', error);
   }

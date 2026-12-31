@@ -130,10 +130,44 @@ if ($isLessonPath) {
 
     if (preg_match('#^/church_life/(lesson(?:-cq|-cc)?)/?$#', $path)) {
         // Root lesson page – no year/quarter – use current quarter
-        $currentYear    = (int)date('Y');
-        $currentQuarter = (int)ceil(date('n') / 3);
-        $currentKey     = $currentYear . '_' . str_pad($currentQuarter, 2, '0', STR_PAD_LEFT);
-        $quarterData    = $ssMeta[$bucket][$currentKey] ?? null;
+        $timezone = new DateTimeZone('Europe/Sofia');
+        $now = new DateTimeImmutable('now', $timezone);
+        $currentDate = $now->setTime(0, 0);
+
+        $currentKey = null;
+        $quarterData = null;
+        $quarterKeys = array_keys($ssMeta[$bucket] ?? []);
+        rsort($quarterKeys);
+
+        foreach ($quarterKeys as $quarterKey) {
+            $candidate = $ssMeta[$bucket][$quarterKey];
+            foreach ($candidate['lessons'] ?? [] as $lesson) {
+                $start = DateTimeImmutable::createFromFormat(
+                    '!d/m/Y',
+                    $lesson['start_date'] ?? '',
+                    $timezone
+                );
+                $end = DateTimeImmutable::createFromFormat(
+                    '!d/m/Y',
+                    $lesson['end_date'] ?? '',
+                    $timezone
+                );
+
+                if ($start && $end && $currentDate >= $start && $currentDate <= $end) {
+                    $currentKey = $quarterKey;
+                    $quarterData = $candidate;
+                    break 2;
+                }
+            }
+        }
+
+        // Fallback for incomplete lesson metadata
+        if (!$quarterData) {
+            $currentYear = (int)$now->format('Y');
+            $currentQuarter = (int)ceil((int)$now->format('n') / 3);
+            $currentKey = $currentYear . '_' . str_pad($currentQuarter, 2, '0', STR_PAD_LEFT);
+            $quarterData = $ssMeta[$bucket][$currentKey] ?? null;
+        }
         $landscapeCover = $quarterData['landscape_cover'] ?? '';
         $imageUrl    = $landscapeCover ? ($site . $landscapeCover) : ($quarterData['cover'] ?? $defImage);
         $title       = 'Съботно училище за ' . $audience;
